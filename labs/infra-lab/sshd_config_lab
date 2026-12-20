@@ -1,0 +1,15 @@
+# Arquivo FICTICIO de laboratorio (Ubuntu Lab) para estudo de hardening SSH.
+# Contem mas praticas intencionais para analise com a skill vulnerability-analysis.
+
+Port 22
+Protocol 2
+
+PermitRootLogin yes
+PasswordAuthentication yes
+PermitEmptyPasswords yes
+PubkeyAuthentication yes
+
+X11Forwarding yes
+MaxAuthTries 10
+ClientAliveInterval 0
+LogLevel INFO
