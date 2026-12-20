@@ -27,7 +27,8 @@ Um chatbot genérico costuma responder direto com comandos ou trechos prontos se
 | Skill | [`skills/security-testing/SKILL.md`](skills/security-testing/SKILL.md) e [`README.md`](skills/security-testing/README.md) | Planejamento e validação de testes defensivos Antes × Depois em laboratório próprio |
 | Skill | [`skills/cybersec-study-path/SKILL.md`](skills/cybersec-study-path/SKILL.md) e [`README.md`](skills/cybersec-study-path/README.md) | Montagem de trilha progressiva em cibersegurança (AppSec, Blue Team/SOC, DevSecOps ou Pentest Ético) |
 | Skill | [`skills/devsecops-review/SKILL.md`](skills/devsecops-review/SKILL.md) e [`README.md`](skills/devsecops-review/README.md) | Revisão de segurança pré-produção (PR/CI-CD) com critério `BLOQUEANTE` vs. `RECOMENDADO` |
-| Laboratórios | [`labs/README.md`](labs/README.md) | Cenários locais de SQL Injection ([`app_vulnerable.py`](labs/sqli-lab/app_vulnerable.py), [`app.py`](labs/sqli-lab/app.py), [`test_lab.py`](labs/sqli-lab/test_lab.py)) e hardening SSH ([`sshd_config_lab`](labs/infra-lab/sshd_config_lab)) |
+| Laboratórios | [`labs/README.md`](labs/README.md) | Cenários locais de SQL Injection ([`app_vulnerable.py`](labs/sqli-lab/app_vulnerable.py), [`app.py`](labs/sqli-lab/app.py), [`test_lab.py`](labs/sqli-lab/test_lab.py)), hardening SSH ([`sshd_config_lab`](labs/infra-lab/sshd_config_lab)) e auditoria ([`validate_agent_assets.py`](labs/validate_agent_assets.py)) |
+| CI (Actions) | [`validate-labs.yml`](.github/workflows/validate-labs.yml) | Pipeline automático no GitHub Actions executando `test_lab.py` e `validate_agent_assets.py` |
 | Evidências | [`docs/evidencias/README.md`](docs/evidencias/README.md) | Checklist dos prints de portfólio para documentar os testes no harness |
 | Guia de uso | [`COMO_USAR.md`](COMO_USAR.md) | Passo a passo prático para rodar, testar as 4 skills, gerar prints e publicar no GitHub |
 
@@ -58,10 +59,23 @@ Além dos requisitos base do desafio (`vulnerability-analysis` + `security-basic
 1. Siga a documentação oficial do Hermes: https://hermes-agent.nousresearch.com/docs (no Windows, prefira rodar isolado em WSL2 ou Docker com aprovação manual de comandos ativada).
 2. No terminal, entre na pasta raiz do projeto (`cd caminho/do/projeto`) e inicie o `hermes`.
 
-### Validação automatizada do laboratório SQLi
+### Validação automatizada dos laboratórios e assets
 ```powershell
 python labs/sqli-lab/test_lab.py
+python labs/validate_agent_assets.py
 ```
+
+---
+
+## ⚖️ Comparativo: Chat Genérico vs. DIO Agent Especializado
+
+| Critério | Chat Genérico | DIO Agent (Mentor de Cibersegurança) |
+|---|---|---|
+| **Cenário aberto (ex.: servidor Ubuntu)** | Tende a sugerir comandos genéricos imediatamente | Faz perguntas de contexto (escopo, exposição, controles) antes de agir |
+| **Análise de risco** | Resposta livre, difícil de comparar entre casos | Saída padronizada: `Impacto × Probabilidade → Severidade` + Tríade CIA |
+| **Frameworks** | Citações inconsistentes | Referencia MITRE ATT&CK e OWASP Top 10 sem inventar IDs |
+| **Postura ética** | Pode sugerir passos sem validar escopo | Atua apenas em código/laboratórios próprios ou autorizados |
+| **Ciclo AppSec** | Entrega código pronto sem plano de teste | Orienta correção na causa raiz e validação Antes × Depois (`test_lab.py`) |
 
 ---
 
@@ -140,8 +154,12 @@ dio-agent/
 │   └── devsecops-review/                  SKILL.md + README.md
 ├── labs/
 │   ├── README.md                          Guia dos laboratórios locais
+│   ├── validate_agent_assets.py           Auditoria de skills, frontmatter e links
 │   ├── sqli-lab/                          app_vulnerable.py, app.py, test_lab.py
 │   └── infra-lab/                         sshd_config_lab
+├── .github/
+│   └── workflows/
+│       └── validate-labs.yml              CI no GitHub Actions
 └── docs/
     ├── glossary.md                        Glossário de termos
     ├── youcom-mcp.md                      Como conectar a busca do You.com
