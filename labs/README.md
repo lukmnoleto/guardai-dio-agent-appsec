@@ -12,12 +12,13 @@ Esta pasta contém cenários educacionais **isolados e locais** para testar e va
 2. **`infra-lab/` (Infraestrutura / Hardening):**
    - `sshd_config_lab`: arquivo fictício de configuração SSH de um servidor Ubuntu de laboratório com más práticas clássicas (`PermitRootLogin yes`, `PermitEmptyPasswords yes`, etc.), pronto para testar as skills `vulnerability-analysis` e `devsecops-review`.
 
-## Como validar o laboratório SQLi localmente
+## Como validar os laboratórios e assets localmente
 
 Na raiz do projeto, execute:
 
 ```powershell
 python labs/sqli-lab/test_lab.py
+python labs/validate_agent_assets.py
 ```
 
-O script cria bancos SQLite em memória independentes, valida logins legítimos e confirma que o payload de teste é bloqueado após a parametrização.
+O primeiro script cria bancos SQLite em memória independentes, valida logins legítimos e confirma que o payload de teste é bloqueado após a parametrização. O segundo audita frontmatter YAML das skills, registros no `AGENTS.md`/`README.md` e integridade de todos os links relativos.
