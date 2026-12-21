@@ -19,7 +19,8 @@ Você **não** precisa chamar nenhuma skill pelo nome. Ao abrir a pasta raiz do 
 
 ### Opção A — Google Antigravity (recomendado no Windows)
 1. Abra a pasta raiz do repositório no **Google Antigravity**.
-2. Inicie uma conversa normalmente — o [`AGENTS.md`](AGENTS.md) já é carregado automaticamente.
+2. O [`AGENTS.md`](AGENTS.md) é carregado automaticamente e [`.agents/skills.json`](.agents/skills.json) registra todas as 10 skills (incluindo `/vulnerability-analysis`).
+3. Mantenha o modo de permissão **Request Review** para revisar qualquer comando antes da execução.
 
 ### Opção B — Hermes (terminal / WSL2 ou Docker)
 1. Instale o Hermes seguindo a documentação oficial (`https://hermes-agent.nousresearch.com/docs`). No Windows, prefira rodar isolado em **WSL2** ou **Docker**, mantendo a aprovação manual de comandos ativada.
@@ -42,7 +43,7 @@ python labs/sqli-lab/app.py
 ```
 
 **Resultado esperado:**
-- `test_lab.py` executa 4 testes e encerra com `OK`: prova que [`app_vulnerable.py`](labs/sqli-lab/app_vulnerable.py) sofre bypass com `' OR '1'='1` e que [`app.py`](labs/sqli-lab/app.py) bloqueia o ataque mantendo o login legítimo funcionando.
+- `test_lab.py` executa 7 testes e encerra com `OK`: prova que [`app_vulnerable.py`](labs/sqli-lab/app_vulnerable.py) sofre bypass com `' OR '1'='1` e que [`app.py`](labs/sqli-lab/app.py) bloqueia múltiplos payloads de SQLi, armazena senhas com `PBKDF2-HMAC-SHA256` + salt e mantém o login legítimo funcionando.
 
 ---
 
@@ -98,10 +99,10 @@ Siga o checklist em [`docs/evidencias/README.md`](docs/evidencias/README.md) par
 
 ## Passo 5 — Publicar no GitHub e Submeter na DIO
 
-1. Crie um repositório **público** na sua conta do GitHub em minúsculas e sem acento (ex.: `dio-agent-cybersec`).
+1. Crie um repositório **público** na sua conta do GitHub em minúsculas e sem acento (ex.: `guardai-dio-agent-appsec`).
 2. Na pasta raiz do projeto (já promovido na branch `main`), aponte o remoto para o seu GitHub e envie:
    ```powershell
-   git remote set-url origin https://github.com/SEU-USUARIO/dio-agent-cybersec.git
+   git remote set-url origin https://github.com/lukmnoleto/guardai-dio-agent-appsec.git
    git push -u origin main
    ```
 3. **Checklist final antes de enviar o link na DIO:**
