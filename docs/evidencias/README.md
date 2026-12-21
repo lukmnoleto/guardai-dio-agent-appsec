@@ -1,19 +1,18 @@
 # Guia de Evidências para o Portfólio
 
-Use esta pasta (`docs/evidencias/`) para guardar os prints dos seus testes com o **DIO Agent** antes de publicar no GitHub.
+Use esta pasta (`docs/evidencias/`) para guardar os **4 prints essenciais** dos testes com o **GuardAI**.
 
-## Checklist de prints recomendados
+## Checklist dos 4 prints essenciais
 
 1. **`01-analise-app-vulneravel.png`**
-   - Prompt pedindo análise do `labs/sqli-lab/app_vulnerable.py` como especialista em AppSec.
-   - Deve mostrar: identificação do SQL Injection, explicação da exploração, referência MITRE ATT&CK (`T1190`), matriz `Impacto × Probabilidade × Severidade` e orientação da consulta parametrizada.
+   - Análise de `labs/sqli-lab/app_vulnerable.py` mostrando SQL Injection (`CWE-89`), senha em texto claro (`CWE-256`/`CWE-916`), MITRE ATT&CK (`T1190`), matriz `Impacto × Probabilidade → Severidade` e orientação da correção.
 2. **`02-revalidacao-app-corrigido.png`**
-   - Nova varredura sobre `labs/sqli-lab/app.py` (e/ou saída do `python labs/sqli-lab/test_lab.py`) confirmando que o SQL Injection foi mitigado.
+   - Revalidação de `labs/sqli-lab/app.py` + saída `7/7 OK` do `python labs/sqli-lab/test_lab.py` comprovando consulta parametrizada (`?`) e `PBKDF2-HMAC-SHA256` com salt.
 3. **`03-cenario-ubuntu-perguntas-contexto.png`**
-   - Cenário aberto (ex.: *"Tenho um servidor Ubuntu de laboratório exposto na internet, o que devo fazer?"*) provando que o agente **faz perguntas de contexto antes de sugerir comandos**.
-4. **`04-comparativo-ou-segundo-cenario.png`** *(opcional, diferencial)*
-   - Mesma pergunta em um chat genérico vs. no DIO Agent, ou análise do cenário de infraestrutura (`labs/infra-lab/sshd_config_lab`) / revisão DevSecOps.
+   - Cenário aberto do servidor Ubuntu de laboratório provando que o agente **faz perguntas de contexto antes de sugerir comandos**.
+4. **`04-revisao-devsecops-sshd.png`**
+   - Revisão DevSecOps de `labs/infra-lab/sshd_config_lab` apontando achados críticos e o gate `BLOQUEADO`.
 
 ## Dica antes de enviar o repositório
 
-Depois de salvar os arquivos `.png` nesta pasta, você pode embuti-los no `README.md` principal usando a sintaxe padrão de imagem Markdown apontando para `docs/evidencias/seu-print.png`.
+Depois de salvar os 4 arquivos `.png` nesta pasta, embuta-os no `README.md` principal apontando para `docs/evidencias/seu-print.png`.

@@ -107,12 +107,22 @@ def main() -> int:
             errors.append(f"Documento ausente para validacao: {doc.relative_to(ROOT)}")
             continue
         text = doc.read_text(encoding="utf-8", errors="replace")
-        for match in re.finditer(r"\[[^\]]+\]\(([^)#\s]+)(?:#[^)]+)?\)", text):
+        # Ignora blocos de codigo e exemplos de link inteiros dentro de crases
+        text_no_code = re.sub(r"```.*?```", "", text, flags=re.S)
+        text_no_code = re.sub(
+            r"`([^`\n]+)`",
+            lambda m: "" if "](" in m.group(1) else m.group(0),
+            text_no_code,
+        )
+        for match in re.finditer(r"\[[^\]]+\]\(([^)#\s]+)(?:#[^)]+)?\)", text_no_code):
             link = match.group(1).strip()
             if link.startswith(("http://", "https://", "mailto:")):
                 continue
             checked_links += 1
             clean_link = link[2:] if link.startswith("./") else link
+            if clean_link.endswith("..."):
+                errors.append(f"Placeholder de link fora de bloco de codigo em {doc.relative_to(ROOT)}: {link}")
+                continue
             target = (doc.parent / clean_link).resolve()
             if not target.exists():
                 errors.append(f"Link quebrado em {doc.relative_to(ROOT)}: {link}")
