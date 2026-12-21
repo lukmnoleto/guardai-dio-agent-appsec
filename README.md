@@ -112,7 +112,7 @@ Encontre as falhas, explique como podem ser exploradas, cite CWE/OWASP/MITRE ATT
 
 **2. Revalidação do `app.py` corrigido:**
 ```text
-Agora faça uma nova varredura em labs/sqli-lab/app.py e confirme se o SQL Injection e o armazenamento inseguro de senha foram mitigados sem quebrar o login legítimo.
+Agora faça uma nova varredura em labs/sqli-lab/app.py, confirme se o SQL Injection e o armazenamento de senha em texto claro foram mitigados sem quebrar o login legítimo, e rode python labs/sqli-lab/test_lab.py para validar Antes x Depois.
 ```
 
 **3. Teste de contexto (Servidor Ubuntu de laboratório):**
@@ -125,7 +125,13 @@ Tenho um servidor Ubuntu de laboratório exposto na internet para estudos. Quais
 Faça uma revisão DevSecOps do arquivo labs/infra-lab/sshd_config_lab antes de ir para produção e classifique cada achado.
 ```
 
-Veja também o exemplo completo de interação em [`docs/exemplo-analise-guardai.md`](docs/exemplo-analise-guardai.md).
+Veja também o exemplo completo de interação em [`docs/exemplo-analise-guardai.md`](docs/exemplo-analise-guardai.md) e as saídas do **Hermes / DIO-Agent** do repositório [`lukmnoleto/guardai-dio-agent-appsec`](https://github.com/lukmnoleto/guardai-dio-agent-appsec.git) na pasta [`images/`](images/README.md).
+
+---
+
+## 🖼️ Saídas do Hermes / DIO-Agent
+
+Os prints das saídas executadas no **Hermes / DIO-Agent** para o repositório [`https://github.com/lukmnoleto/guardai-dio-agent-appsec.git`](https://github.com/lukmnoleto/guardai-dio-agent-appsec.git) ficam organizados em [`/images`](images/README.md).
 
 ---
 
@@ -165,6 +171,8 @@ guardai-dio-agent-appsec/
 ├── .github/
 │   └── workflows/
 │       └── validate-labs.yml              CI no GitHub Actions
+├── images/
+│   └── README.md                          Saídas e prints do Hermes / DIO-Agent
 └── docs/
     ├── glossary.md                        Glossário de termos
     ├── youcom-mcp.md                      Como conectar a busca do You.com

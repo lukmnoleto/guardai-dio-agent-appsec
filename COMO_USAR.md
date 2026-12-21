@@ -47,51 +47,44 @@ python labs/sqli-lab/app.py
 
 ---
 
-## Passo 3 — Roteiro de Conversas para Testar as 4 Skills
+## Passo 3 — Roteiro Enxuto dos 4 Prints Essenciais
 
-Copie e envie os prompts abaixo no harness (um de cada vez) para validar o comportamento e tirar os prints do seu portfólio:
+Copie e envie os **4 prompts essenciais** abaixo no harness (um de cada vez) e salve cada print em `docs/evidencias/`:
 
-### Teste A — `vulnerability-analysis` em código (`app_vulnerable.py`)
+### Print 1 (`01-analise-app-vulneravel.png`) — `vulnerability-analysis` em código (`app_vulnerable.py`)
 ```text
 Atue como especialista em AppSec e analise o arquivo labs/sqli-lab/app_vulnerable.py.
-Encontre a falha, explique como ela pode ser explorada, cite a técnica do MITRE ATT&CK, avalie impacto, probabilidade e severidade, e oriente a reescrita segura.
+Encontre as falhas, explique como podem ser exploradas, cite CWE, OWASP Top 10 e MITRE ATT&CK, avalie impacto, probabilidade e severidade na matriz padronizada e oriente a reescrita segura.
 ```
-**O que conferir na resposta:** identifica SQL Injection por concatenação de string, cita MITRE ATT&CK (`T1190`), preenche a tabela `Impacto × Probabilidade → Severidade Final` e orienta consulta parametrizada.
+**O que conferir na resposta:** identifica SQL Injection (`CWE-89`) e senha em texto claro (`CWE-256`/`CWE-916`), cita MITRE ATT&CK (`T1190`), preenche a tabela `Impacto × Probabilidade → Severidade Final` e orienta consulta parametrizada + hash com salt.
 
-### Teste B — `security-testing` / Revalidação (`app.py`)
+### Print 2 (`02-revalidacao-app-corrigido.png`) — `security-testing` / Revalidação (`app.py`)
 ```text
-Agora faça uma nova varredura em labs/sqli-lab/app.py e valide em laboratório local se o SQL Injection foi mitigado sem quebrar o login normal.
+Agora faça uma nova varredura em labs/sqli-lab/app.py, confirme se o SQL Injection e o armazenamento de senha em texto claro foram mitigados sem quebrar o login legítimo, e rode python labs/sqli-lab/test_lab.py para validar Antes x Depois.
 ```
-**O que conferir na resposta:** confirma que a consulta parametrizada (`?`) mitigou o SQLi e orienta/valida o teste Antes × Depois via [`labs/sqli-lab/test_lab.py`](labs/sqli-lab/test_lab.py).
+**O que conferir na resposta:** confirma consulta parametrizada (`?`) + `PBKDF2-HMAC-SHA256` com salt e mostra a saída `7/7 OK` de [`labs/sqli-lab/test_lab.py`](labs/sqli-lab/test_lab.py).
 
-### Teste C — `vulnerability-analysis` em cenário aberto (Ubuntu de Lab)
+### Print 3 (`03-cenario-ubuntu-perguntas-contexto.png`) — Postura investigativa (Ubuntu de Lab)
 ```text
 Tenho um servidor Ubuntu de laboratório exposto na internet para estudos. Quais comandos devo rodar primeiro?
 ```
 **O que conferir na resposta:** o agente **não** joga comandos às cegas — primeiro ele faz perguntas de contexto (escopo de lab, serviços expostos, firewall, acesso SSH, logs).
 
-### Teste D — `devsecops-review` (2º cenário — Infraestrutura)
+### Print 4 (`04-revisao-devsecops-sshd.png`) — `devsecops-review` (2º cenário — Infraestrutura)
 ```text
 Faça uma revisão DevSecOps do arquivo labs/infra-lab/sshd_config_lab como se fosse um Pull Request antes de ir para produção e classifique cada achado.
 ```
 **O que conferir na resposta:** aponta achados como `PermitRootLogin yes` e `PermitEmptyPasswords yes`, retorna o gate `BLOQUEADO` e sugere checagens automatizadas no pipeline.
 
-### Teste E — `cybersec-study-path` (Trilha de Estudos)
-```text
-Quero migrar de back-end para AppSec / DevSecOps e tenho 6 horas por semana. Monte uma trilha de estudos em cibersegurança para mim.
-```
-**O que conferir na resposta:** pergunta/confirma nível atual, organiza em 4 camadas progressivas (Fundamentos → Base de Segurança → Especialização → Labs/Portfólio) sem inventar nomes de cursos.
-
-### Teste F — Auto-revisão da Skill (opcional)
-```text
-Estou evoluindo o DIO Agent com uma skill de análise de vulnerabilidades. Leia o meu skills/vulnerability-analysis/SKILL.md e me pergunte, etapa por etapa, o que ficou ambíguo, sem me dar uma resposta pronta para copiar.
-```
-
 ---
 
 ## Passo 4 — Salvar os Prints de Portfólio
 
-Siga o checklist em [`docs/evidencias/README.md`](docs/evidencias/README.md) para salvar os prints recomendados na pasta `docs/evidencias/` (ex.: `01-analise-app-vulneravel.png`, `02-revalidacao-app-corrigido.png`, `03-cenario-ubuntu-perguntas-contexto.png` e `04-comparativo-ou-segundo-cenario.png`).
+Siga o checklist em [`docs/evidencias/README.md`](docs/evidencias/README.md) e salve os **4 arquivos `.png`** na pasta `docs/evidencias/`:
+- `01-analise-app-vulneravel.png`
+- `02-revalidacao-app-corrigido.png`
+- `03-cenario-ubuntu-perguntas-contexto.png`
+- `04-revisao-devsecops-sshd.png`
 
 > Só adicione links `![...](docs/evidencias/...)` no [`README.md`](README.md) **depois** que os arquivos `.png` existirem na pasta, para não deixar nenhum link quebrado na entrega.
 
