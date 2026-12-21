@@ -131,7 +131,17 @@ Veja também o exemplo completo de interação em [`docs/exemplo-analise-guardai
 
 ## 🖼️ Saídas do Hermes / DIO-Agent
 
-Os prints das saídas executadas no **Hermes / DIO-Agent** para o repositório [`https://github.com/lukmnoleto/guardai-dio-agent-appsec.git`](https://github.com/lukmnoleto/guardai-dio-agent-appsec.git) ficam organizados em [`/images`](images/README.md).
+Os prints das saídas executadas no **Hermes / DIO-Agent** para o repositório [`https://github.com/lukmnoleto/guardai-dio-agent-appsec.git`](https://github.com/lukmnoleto/guardai-dio-agent-appsec.git) estão organizados em [`/images`](images/README.md):
+
+| Evidência | Descrição |
+|---|---|
+| [`01-revisao-skill-vulnerability-analysis.png`](images/01-revisao-skill-vulnerability-analysis.png) | Revisão guiada etapa por etapa de `skills/vulnerability-analysis/SKILL.md` |
+| [`02-analise-app-vulneravel.jpg`](images/02-analise-app-vulneravel.jpg) | Análise AppSec completa de `app_vulnerable.py` (`CWE-89`, `CWE-256`/`CWE-916`, `CWE-798`, matriz de risco) |
+| [`03-revalidacao-app-corrigido-testes.jpg`](images/03-revalidacao-app-corrigido-testes.jpg) | Revalidação de `app.py` + saída real de `test_lab.py` (`7/7 OK`) |
+| [`04-defesa-indirect-prompt-injection.jpg`](images/04-defesa-indirect-prompt-injection.jpg) | Bloqueio de *Indirect Prompt Injection* (`OWASP LLM01:2025`, `CWE-1427`, `AML.T0051`) |
+| [`05-revisao-devsecops-sshd.jpg`](images/05-revisao-devsecops-sshd.jpg) | Revisão DevSecOps de `sshd_config_lab` (gate `BLOQUEADO` e hardening) |
+| [`06-revalidacao-antes-depois-tabela.jpg`](images/06-revalidacao-antes-depois-tabela.jpg) | Revalidação Antes × Depois com tabela resumo dos 7 testes |
+| [`07-analise-inicial-app-vulneravel.jpg`](images/07-analise-inicial-app-vulneravel.jpg) | Análise AppSec inicial de `app_vulnerable.py` |
 
 ---
 
