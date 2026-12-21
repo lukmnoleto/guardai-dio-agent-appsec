@@ -4,10 +4,10 @@ Esta pasta contém cenários educacionais **isolados e locais** para testar e va
 
 ## Cenários disponíveis
 
-1. **`sqli-lab/` (AppSec — SQL Injection):**
-   - `app_vulnerable.py`: exemplo didático com autenticação vulnerável por concatenação direta de strings na query SQL.
-   - `app.py`: versão corrigida usando **consulta parametrizada** (`?`).
-   - `test_lab.py`: bateria automatizada em SQLite em memória (`:memory:`) que comprova a falha na versão vulnerável e a mitigação na versão corrigida.
+1. **`sqli-lab/` (AppSec — SQL Injection e Hashing de Senhas):**
+   - `app_vulnerable.py`: exemplo didático com autenticação vulnerável por concatenação direta de strings na query SQL e senha em texto claro.
+   - `app.py`: versão corrigida usando **consulta parametrizada** (`?`), **`PBKDF2-HMAC-SHA256` com salt aleatório de 16 bytes**, comparação em tempo constante (`hmac.compare_digest`) e validação de entrada.
+   - `test_lab.py`: bateria automatizada de **7 testes** em SQLite em memória (`:memory:`) comprovando o bypass na versão vulnerável e a mitigação completa na versão corrigida.
 
 2. **`infra-lab/` (Infraestrutura / Hardening):**
    - `sshd_config_lab`: arquivo fictício de configuração SSH de um servidor Ubuntu de laboratório com más práticas clássicas (`PermitRootLogin yes`, `PermitEmptyPasswords yes`, etc.), pronto para testar as skills `vulnerability-analysis` e `devsecops-review`.
